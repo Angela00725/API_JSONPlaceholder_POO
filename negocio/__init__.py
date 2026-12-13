@@ -37,3 +37,14 @@ from negocio.negocio_photos import (
     update_photo,
     delete_photo
 )
+
+from negocio.negocio_users import (
+    CAMPOS_USUARIO,
+    ANCHOS_USUARIO,
+    crear_fila_usuario,
+    get_users,
+    get_user_by_id,
+    post_users,
+    update_user,
+    delete_user
+)

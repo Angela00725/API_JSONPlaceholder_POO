@@ -40,4 +40,12 @@ from presentación.presentacion_photos import (
     eliminar_photo
 )
 
+from presentación.presentacion_users import (
+    obtener_users,
+    obtener_user_por_id,
+    crear_user,
+    actualizar_user,
+    eliminar_user
+)
+
 from presentación.menu_api import menu_principal
