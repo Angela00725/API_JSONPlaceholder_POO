@@ -32,4 +32,12 @@ from presentación.presentacion_comments import (
     eliminar_comment
 )
 
+from presentación.presentacion_photos import (
+    obtener_photos,
+    obtener_photo_por_id,
+    crear_photo,
+    actualizar_photo,
+    eliminar_photo
+)
+
 from presentación.menu_api import menu_principal

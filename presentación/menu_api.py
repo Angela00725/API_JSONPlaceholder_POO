@@ -30,6 +30,14 @@ from presentación.presentacion_comments import (
     eliminar_comment
 )
 
+from presentación.presentacion_photos import (
+    obtener_photos,
+    obtener_photo_por_id,
+    crear_photo,
+    actualizar_photo,
+    eliminar_photo
+)
+
 def _ejecutar_submenu(nombre, acciones):
     """Muestra las operaciones de un grupo y ejecuta la elegida."""
     while True:
@@ -86,13 +94,25 @@ def menu_comments():
         "5": ("DELETE", eliminar_comment),
     })
 
+def menu_photos():
+    """Solicita y ejecuta una operación GET o CRUD para el grupo photos."""
+    _ejecutar_submenu("photos", {
+        "1": ("GET (todas)", obtener_photos),
+        "2": ("GET por ID", obtener_photo_por_id),
+        "3": ("POST", crear_photo),
+        "4": ("PUT", actualizar_photo),
+        "5": ("DELETE", eliminar_photo),
+    })
+
 def menu_principal():
     """Muestra el menú principal y abre el submenú del grupo elegido."""
     submenus = {
         "posts": menu_posts,
         "comments": menu_comments,
         "albums": menu_albums,
+        "photos": menu_photos,
         "todos": menu_todos,
+       # "users": menu_users
     }
 
     while True:

@@ -29,3 +29,11 @@ from negocio.negocio_comments import (
     update_comment,
     delete_comment
 )
+
+from negocio.negocio_photos import (
+    get_photos,
+    get_photo_by_id,
+    post_photos,
+    update_photo,
+    delete_photo
+)
