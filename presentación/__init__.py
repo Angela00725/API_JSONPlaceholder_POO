@@ -7,6 +7,7 @@ from presentación.presentacion_posts import (
     actualizar_post,
     eliminar_post
 )
+
 from presentación.presentacion_albums import (
     obtener_albums,
     obtener_album_por_id,
@@ -14,12 +15,21 @@ from presentación.presentacion_albums import (
     actualizar_album,
     eliminar_album
 )
+
 from presentación.presentacion_todos import (
     obtener_todos,
     obtener_todo_por_id,
     crear_todo,
     actualizar_todo,
     eliminar_todo
+)
+
+from presentación.presentacion_comments import (
+    obtener_comments,
+    obtener_comment_por_id,
+    crear_comment,
+    actualizar_comment,
+    eliminar_comment
 )
 
 from presentación.menu_api import menu_principal

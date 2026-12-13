@@ -22,3 +22,10 @@ from negocio.negocio_todos import (
     update_todo,
     delete_todo
 )
+from negocio.negocio_comments import (
+    get_comments,
+    get_comment_by_id,
+    post_comments,
+    update_comment,
+    delete_comment
+)

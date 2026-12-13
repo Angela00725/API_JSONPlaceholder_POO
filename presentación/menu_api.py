@@ -15,7 +15,6 @@ from presentación.presentacion_albums import (
     actualizar_album,
     eliminar_album
 )
-
 from presentación.presentacion_todos import (
     obtener_todos,
     obtener_todo_por_id,
@@ -23,82 +22,75 @@ from presentación.presentacion_todos import (
     actualizar_todo,
     eliminar_todo
 )
+from presentación.presentacion_comments import (
+    obtener_comments,
+    obtener_comment_por_id,
+    crear_comment,
+    actualizar_comment,
+    eliminar_comment
+)
+
+def _ejecutar_submenu(nombre, acciones):
+    """Muestra las operaciones de un grupo y ejecuta la elegida."""
+    while True:
+        print(f"\n=== Operaciones de {nombre} ===")
+        for opcion, (metodo, _) in acciones.items():
+            print(f"{opcion}. {metodo}")
+        print("6. Volver al menú principal")
+
+        seleccion = input("Seleccione una operación [1-6]: ").strip()
+        if seleccion == "6":
+            return
+        if seleccion in acciones:
+            acciones[seleccion][1]()
+        else:
+            print("Opción no válida. Intente nuevamente.")
+
 def menu_posts():
     """Solicita y ejecuta una operación GET o CRUD para el grupo posts."""
-    acciones = {
+    _ejecutar_submenu("posts", {
         "1": ("GET (todas)", obtener_posts),
         "2": ("GET por ID", obtener_post_por_id),
         "3": ("POST", crear_post),
         "4": ("PUT", actualizar_post),
         "5": ("DELETE", eliminar_post),
-    }
-
-    while True:
-        print("\n=== Operaciones de posts ===")
-        for opcion, (metodo, _) in acciones.items():
-            print(f"{opcion}. {metodo}")
-        print("6. Volver al menú principal")
-
-        seleccion = input("Seleccione una operación [1-6]: ").strip()
-        if seleccion == "6":
-            return
-        if seleccion in acciones:
-            acciones[seleccion][1]()
-        else:
-            print("Opción no válida. Intente nuevamente.")
+    })
 
 def menu_albums():
     """Solicita y ejecuta una operación GET o CRUD para el grupo albums."""
-    acciones = {
+    _ejecutar_submenu("albums", {
         "1": ("GET (todos)", obtener_albums),
         "2": ("GET por ID", obtener_album_por_id),
         "3": ("POST", crear_album),
         "4": ("PUT", actualizar_album),
         "5": ("DELETE", eliminar_album),
-    }
-
-    while True:
-        print("\n=== Operaciones de albums ===")
-        for opcion, (metodo, _) in acciones.items():
-            print(f"{opcion}. {metodo}")
-        print("6. Volver al menú principal")
-
-        seleccion = input("Seleccione una operación [1-6]: ").strip()
-        if seleccion == "6":
-            return
-        if seleccion in acciones:
-            acciones[seleccion][1]()
-        else:
-            print("Opción no válida. Intente nuevamente.")
+    })
 
 def menu_todos():
     """Solicita y ejecuta una operación GET o CRUD para el grupo todos."""
-    acciones = {
+    _ejecutar_submenu("todos", {
         "1": ("GET (todas)", obtener_todos),
         "2": ("GET por ID", obtener_todo_por_id),
         "3": ("POST", crear_todo),
         "4": ("PUT", actualizar_todo),
         "5": ("DELETE", eliminar_todo),
-    }
+    })
 
-    while True:
-        print("\n=== Operaciones de todos ===")
-        for opcion, (metodo, _) in acciones.items():
-            print(f"{opcion}. {metodo}")
-        print("6. Volver al menú principal")
-
-        seleccion = input("Seleccione una operación [1-6]: ").strip()
-        if seleccion == "6":
-            return
-        if seleccion in acciones:
-            acciones[seleccion][1]()
-        else:
-            print("Opción no válida. Intente nuevamente.")
+def menu_comments():
+    """Solicita y ejecuta una operación GET o CRUD para el grupo comments."""
+    _ejecutar_submenu("comments", {
+        "1": ("GET (todos)", obtener_comments),
+        "2": ("GET por ID", obtener_comment_por_id),
+        "3": ("POST", crear_comment),
+        "4": ("PUT", actualizar_comment),
+        "5": ("DELETE", eliminar_comment),
+    })
 
 def menu_principal():
     """Muestra el menú principal y abre el submenú del grupo elegido."""
     submenus = {
         "posts": menu_posts,
+        "comments": menu_comments,
         "albums": menu_albums,
         "todos": menu_todos,
     }

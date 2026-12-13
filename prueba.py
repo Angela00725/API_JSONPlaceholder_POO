@@ -1,0 +1,3 @@
+from presentación.presentacion_comments import obtener_comment_por_id
+
+obtener_comment_por_id()
