@@ -1,3 +1,5 @@
+import requests
+
 """Menús para seleccionar grupos de datos y operaciones de JSONPlaceholder."""
 
 from auxiliares import grupos
@@ -46,7 +48,7 @@ from presentación.presentacion_users import (
     eliminar_user
 )
 
-def _ejecutar_submenu(nombre, acciones):
+def ejecutar_submenu(nombre, acciones):
     """Muestra las operaciones de un grupo y ejecuta la elegida."""
     while True:
         print(f"\n=== Operaciones de {nombre} ===")
@@ -58,7 +60,10 @@ def _ejecutar_submenu(nombre, acciones):
         if seleccion == "6":
             return
         if seleccion in acciones:
-            acciones[seleccion][1]()
+            try:
+                acciones[seleccion][1]()
+            except requests.exceptions.RequestException:
+                print("No se pudo conectar con la API. Revise su conexión a internet e intente nuevamente.")
         else:
             print("Opción no válida. Intente nuevamente.")
 
